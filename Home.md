@@ -23,7 +23,7 @@
 
 两臂都装 ES-MoE，差别只在接线：**默认**沿用重编号，下游仍读块前张量；**改接**把下游指向块输出。默认接法的效应随代际单调衰减，从 YOLOv5n 的正值降到 YOLO26n 的负值。
 
-三个 seed 不支持显著性检验（3/3 胜时 p = 0.125），「有效」只表述为方向一致的小幅改善。逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效应图](https://lfan-ke.github.io/ES-MoE/charts/)。
+三个 seed 不支持显著性检验（3/3 胜时 p = 0.125），「有效」只表述为方向一致的小幅改善。逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
 
 ## 页面
 

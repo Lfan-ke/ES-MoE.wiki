@@ -10,4 +10,4 @@
 
 [判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)
 
-[效应图](https://lfan-ke.github.io/ES-MoE/charts/)
+[效果图](https://lfan-ke.github.io/ES-MoE/charts/)

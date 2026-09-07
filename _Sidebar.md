@@ -6,8 +6,8 @@
 
 ---
 
-[文档站](https://lfan-ke.github.io/ES-MoE/)
+[文档](https://lfan-ke.github.io/ES-MoE/)
 
 [判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)
 
-[进展 · Issue #5](https://github.com/Lfan-ke/ES-MoE/issues/5)
+[效应图](https://lfan-ke.github.io/ES-MoE/charts/)

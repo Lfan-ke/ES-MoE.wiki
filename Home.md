@@ -21,9 +21,9 @@
 
 ![同 seed 配对的 mAP50 差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/effect.zh.svg)
 
-两臂都装 ES-MoE，差别只在接线：**默认**沿用重编号，下游仍读块前张量；**改接**把下游指向块输出。默认接法的效应随代际单调衰减，从 YOLOv5n 的正值降到 YOLO26n 的负值。
+两臂都装 ES-MoE，差别只在接线：**默认**沿用重编号，下游仍读块前张量；**改接**把下游指向块输出。默认接法的符号按**主干末端的结构**分组才是齐的——SPPF 系为正，末端换成注意力块后贴零，E2E 头转负；按版本号排并不单调，原「随代际单调衰减」的说法已撤回。
 
-三个 seed 不支持显著性检验（3/3 胜时 p = 0.125），「有效」只表述为方向一致的小幅改善。逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
+三个 seed 不支持显著性检验（3/3 胜时 p = 0.125），且**同配置跑两遍的差别与效应同量级**（曦云 C500 上 120 epoch 平均差 0.0045、最大 0.0130，五对），因此结论只到方向一层，不到幅度一层。逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
 
 ## 页面
 

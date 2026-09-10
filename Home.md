@@ -25,7 +25,9 @@
 
 三个 seed 不支持显著性检验（3/3 胜时 p = 0.125），且**同配置跑两遍的差别与效应同量级**（曦云 C500 上 120 epoch 平均差 0.0045、最大 0.0130，五对），因此结论只到方向一层，不到幅度一层。
 
-对照臂另有两条：上游块内部的两个默认（输出归一化、训练期跑满专家）在 v5n 上都是 3/3 为正，上游的四块布局在 v10n 上是 0/3 为负；而 58 个运行上，分派集中度与配对差值的相关只有 **r = +0.160**——**路由塌缩与精度在这批数据上不相干**。逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
+对照臂另有两条：上游块内部的两个默认（输出归一化、训练期跑满专家）在 v5n 上都是 3/3 为正，上游的四块布局在 v10n 与 v5n 上都是负的——v5n 正是单块增益最大的一代，换成四块后翻了符号；而 58 个运行上，分派集中度与配对差值的相关只有 **r = +0.160**——**路由塌缩与精度在这批数据上不相干**。
+
+![对照臂配对差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/alignment.zh.svg)逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
 
 ## 页面
 

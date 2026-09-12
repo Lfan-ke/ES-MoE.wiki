@@ -29,11 +29,16 @@
 
 ![对照臂配对差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/alignment.zh.svg)逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
 
+## 与 YOLO-Master 同配置对照
+
+同一个模型、同一份协议，在上游分支与官方 Ultralytics 加本包上各训一遍，三个 seed、每个 seed 的四臂同卡。块在两个框架里的作用一致（差之差 −0.0004，落在等效档），四块布局在**两个框架里都有效**（+0.0122 与 +0.0126，各 3/3）——这与本包默认配方下四块全负相反，差别在配方而不在块数。两个实现整体相比（A−B −0.0069）跨在判读线之间，记为无法判定，且含一项混杂：上游训练器在第 1 轮就关掉混合精度，A、A0 整程 FP32 而 B、C 是混合精度。详见 [[同配置对照]]。
+
 ## 页面
 
 | 页 | 内容 |
 |:--:|:--:|
 | [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
 | [[数据留存]] | 相关数据、分档与路由记录 |
+| [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |
 
 [文档](https://lfan-ke.github.io/ES-MoE/)

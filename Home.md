@@ -19,7 +19,7 @@
 
 ## 主要结论
 
-![同 seed 配对的 mAP50 差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/effect.zh.svg)
+![同 seed 配对的 mAP50 差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/effect-zh.svg)
 
 两臂都嫁接 ES-MoE，差别只在接线：**默认**沿用重编号，下游仍读块前张量；**改接**把下游指向块输出。默认接法的符号按**主干末端的结构**分组才是齐的——SPPF 系为正，末端换成注意力块后贴零，E2E 头转负；按版本号排并不单调。
 
@@ -27,7 +27,7 @@
 
 对照臂另有几条。上游块内部的两个默认（输出归一化、训练期跑满专家）在 v5n 上都是 3/3 为正。上游的四块布局在 v10n 与 v5n 上都是 0/3；把每块权重降到四分之一、辅助损失总量对齐单块后仍是 0/3：在本包默认配方下，差在块数，不在平衡压力。分派集中度不预测精度（81 个运行上 **r = +0.044**）；平衡项防的是**专家死掉**：去掉它，6 个检查点全部死掉两个专家，权重 0.01 的 Switch 项 66 个检查点一个没有。论文与上游的目标读按 top-K 重归一后的门控，对子集外的专家梯度恒为零，6 个检查点里 5 个有死专家。
 
-![对照臂配对差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/alignment.zh.svg)
+![对照臂配对差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/alignment-zh.svg)
 
 逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，交互版见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
 

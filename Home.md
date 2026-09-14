@@ -17,6 +17,12 @@
 
 块按图选 top-k 个不同感受野的卷积专家（核 3/5/7/9），路由器打分加权求和。YOLOv5 / v8 / v9 / v10 / 11 / 12 / 26 与 YOLO-Master 适配版都能嫁接、能训。
 
+## 数据与协议
+
+VisDrone2019-DET：训练集 6,471 张、34.3 万个框，验证集 548 张，框边长中位数缩到 800 像素后约 14 像素。协议是 imgsz 800、120 epoch、batch 32、从零训练，每格至少三个 seed，同一 seed 的各臂在同一张卡上训练。满协议运行共 142 次、600 卡时。
+
+数据集统计、实验流程图与全部交互式图表见文档站的[实验](https://lfan-ke.github.io/ES-MoE/experiments/)；块的结构、训练与推理的区别、与 YOLO-Master 的逐项对照见[ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/)。
+
 ## 主要结论
 
 ![同 seed 配对的 mAP50 差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/effect-zh.svg)
@@ -46,5 +52,7 @@
 | [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
 | [[数据留存]] | 相关数据、分档与路由记录 |
 | [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |
+| [实验](https://lfan-ke.github.io/ES-MoE/experiments/) | 文档站：数据集、协议、流程与交互式图表 |
+| [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/) | 文档站：块的结构与 YOLO-Master 逐项对照 |
 
 [文档](https://lfan-ke.github.io/ES-MoE/)

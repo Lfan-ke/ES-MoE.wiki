@@ -7,7 +7,7 @@
   <a href="https://github.com/Lfan-ke/ES-MoE/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/AGPL--3.0-A42E2B?logo=gnu&logoColor=white"></a>
 </p>
 
-为 Ultralytics YOLO 接入专家稀疏 MoE 块的即插即用工具包。路由器的平衡项计入训练损失、参与反向传播；不修改 Ultralytics，也不依赖 fork。
+为 Ultralytics YOLO 接入专家稀疏 MoE 块的即插即用工具包。路由器的平衡项计入训练损失、参与反向传播；不修改 Ultralytics，也不依赖分支。
 
 ```bash
 pip install esmoe
@@ -44,15 +44,15 @@ model.train(data="coco8.yaml", epochs=3, imgsz=320)
 
 两臂都嫁接 ES-MoE，区别只在接线：**默认**接法沿用重编号，下游仍读块前的张量；**改接**把下游指向块的输出。
 
-- **默认接法的符号随主干末端的结构分组。** SPPF 系为正，末端换成注意力块后贴零，E2E 头为负；按版本号排列并不单调。（[图 9](https://lfan-ke.github.io/ES-MoE/experiments/#fig-9)、[图 10](https://lfan-ke.github.io/ES-MoE/experiments/#fig-10)）
+- **默认接法的符号随主干末端的结构分组。** SPPF 系为正，末端换成注意力块后贴零，区域注意力（12n）与 E2E 头（26n）为负；按版本号排列并不单调。（[图 9](https://lfan-ke.github.io/ES-MoE/experiments/#fig-9)）
 - **结论只到方向，不到幅度。** 三个 seed 不支持显著性检验（3/3 为正时 p = 0.125）；同配置重复训练的差与效应同量级：曦云 C500 上混合精度五对平均 0.0045、最大 0.0130，全程 FP32 五对平均 0.0038、最大 0.0103。（[图 18](https://lfan-ke.github.io/ES-MoE/experiments/#fig-18)）
 
 ![对照臂配对差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/alignment-zh.svg)
 
 - **上游块内的两个默认设置在 v5n 上有效。** 输出归一化与训练期跑满专家均 3/3 为正；跑满专家在 v10n 上持平（+0.0001，1/3）。（[图 11](https://lfan-ke.github.io/ES-MoE/experiments/#fig-11)）
-- **本包默认配方下，四块布局为负，差在块数。** v10n 与 v5n 上均 0/3；在 v10n 上把每块平衡项的权重降到四分之一、使总量与单块相同，仍为 0/3。换用上游整套配方后，同样的四块在两个框架里都为正。（[图 11](https://lfan-ke.github.io/ES-MoE/experiments/#fig-11)、[图 12](https://lfan-ke.github.io/ES-MoE/experiments/#fig-12)）
+- **本包默认配方下，四块布局为负，差在块数。** v10n 与 v5n 上均 0/3；在 v10n 上把每块平衡项的权重降到四分之一、使总量与单块相同，仍为 0/3。换用上游整套配方后，同样的四块在两个框架里都为正。（[图 11](https://lfan-ke.github.io/ES-MoE/experiments/#fig-11)、[图 13](https://lfan-ke.github.io/ES-MoE/experiments/#fig-13)）
 - **分派集中度不预测精度。** 81 个运行上 r = +0.044。（[图 19](https://lfan-ke.github.io/ES-MoE/experiments/#fig-19)）
-- **平衡项防的是专家死掉。** 去掉平衡项，6 个检查点全部死掉两个专家；权重 0.01 的 Switch 项在 66 个检查点里一个没有。论文与上游的目标读按 top-K 重归一后的门控，对 top-K 之外的专家梯度恒为零，6 个检查点里 5 个出现死专家。（[图 20](https://lfan-ke.github.io/ES-MoE/experiments/#fig-20)、[图 21](https://lfan-ke.github.io/ES-MoE/experiments/#fig-21)）
+- **平衡项防止出现死专家。** 去掉平衡项，6 个检查点都有两个死专家；权重 0.01 的 Switch 项在 66 个检查点里没有死专家。论文与上游的目标读按 top-k 重归一后的门控，对 top-k 之外的专家没有梯度，6 个检查点里 5 个出现死专家（[图 20](https://lfan-ke.github.io/ES-MoE/experiments/#fig-20)）；其中读门控的 GShard 压力与 Switch 同量级，死专家不是压力不够（[图 21](https://lfan-ke.github.io/ES-MoE/experiments/#fig-21)）。
 
 逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，逐 seed 的交互图见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
 

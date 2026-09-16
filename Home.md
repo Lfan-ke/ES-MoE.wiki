@@ -29,6 +29,7 @@ model.train(data="coco8.yaml", epochs=3, imgsz=320)
 | [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
 | [[数据留存]] | 配对表、面积分档与路由记录 |
 | [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |
+| [试玩](https://lfan-ke.github.io/ES-MoE/demo/) | 文档站：上传图片，在浏览器里跑模型并看逐块的专家选择 |
 | [实验](https://lfan-ke.github.io/ES-MoE/experiments/) | 文档站：数据集、协议、流程与 25 张交互图 |
 | [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/) | 文档站：块的结构，与 YOLO-Master、论文逐项对照 |
 

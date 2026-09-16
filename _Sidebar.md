@@ -7,6 +7,7 @@
 
 **文档站**
 
+- [试玩](https://lfan-ke.github.io/ES-MoE/demo/)
 - [教程](https://lfan-ke.github.io/ES-MoE/tutorial/)
 - [实验](https://lfan-ke.github.io/ES-MoE/experiments/)
 - [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/)

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pypi.org/project/esmoe/"><img alt="Python" src="https://img.shields.io/badge/3.10+-3776AB?logo=python&logoColor=white"></a>
+  <a href="https://pypi.org/project/esmoe/"><img alt="Python" src="https://img.shields.io/badge/3.12+-3776AB?logo=python&logoColor=white"></a>
   <a href="https://pypi.org/project/esmoe/"><img alt="PyPI" src="https://img.shields.io/pypi/v/esmoe?logo=pypi&logoColor=3776AB&label=&color=FFD43B"></a>
   <a href="https://lfan-ke.github.io/ES-MoE/"><img alt="Docs" src="https://img.shields.io/badge/Docs-006DE0?logo=materialformkdocs&logoColor=white"></a>
   <a href="https://colab.research.google.com/github/Lfan-ke/ES-MoE/blob/main/notebooks/quickstart.ipynb"><img alt="Colab" src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white"></a>
@@ -7,20 +7,24 @@
   <a href="https://github.com/Lfan-ke/ES-MoE/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/AGPL--3.0-A42E2B?logo=gnu&logoColor=white"></a>
 </p>
 
-为 Ultralytics YOLO 接入专家稀疏 MoE 块的即插即用工具包。路由器的平衡项计入训练损失、参与反向传播；不修改 Ultralytics，也不依赖分支。
+一个专家稀疏 MoE 块。拼进任意 torch 模型，一个调用接进 Ultralytics YOLO，另有一份 Keras 3 实现跑在 tensorflow、jax、torch 上。路由器的平衡项计入训练损失、参与反向传播；不修改 Ultralytics，也不依赖分支。
 
 ```bash
-pip install esmoe
+uv add esmoe            # 块本身，只依赖 torch
+uv add esmoe[yolo]      # 再加 Ultralytics 集成
 ```
 
 ```python
 import esmoe
+from torch import nn
+
+net = nn.Sequential(nn.Conv2d(3, 64, 3, 2, 1), esmoe.ESMoE(kernels=[3, 5, 7], top_k=1))
 
 model = esmoe.equip("yolo11n.yaml", weight=0.01)
 model.train(data="coco8.yaml", epochs=3, imgsz=320)
 ```
 
-路由器按整张图打分，从核大小为 3、5、7、9 的卷积专家中选出 k 个，输出为所选专家的加权和。YOLOv5、v8、v9、v10、11、12、26 七代官方主干与 YOLO-Master 分支均可嫁接并训练。
+路由器按整张图打分，从若干卷积专家中选出 k 个，输出为所选专家的加权和。`kernels` 决定每个专家的感受野与专家个数，`top_k` 决定几选几。YOLOv5、v8、v9、v10、11、12、26 七代官方主干与 YOLO-Master 分支均可嫁接并训练。
 
 ## 页面
 
@@ -29,6 +33,8 @@ model.train(data="coco8.yaml", epochs=3, imgsz=320)
 | [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
 | [[数据留存]] | 配对表、面积分档与路由记录 |
 | [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |
+| [在 torch 模型里](https://lfan-ke.github.io/ES-MoE/torch/) | 文档站：三个旋钮、辅助损失、往现成模型里插块 |
+| [在 Keras 里](https://lfan-ke.github.io/ES-MoE/keras/) | 文档站：一份实现跑在 tensorflow、jax、torch 上 |
 | [试玩](https://lfan-ke.github.io/ES-MoE/demo/) | 文档站：上传图片，在浏览器里跑模型并看逐块的专家选择 |
 | [实验](https://lfan-ke.github.io/ES-MoE/experiments/) | 文档站：数据集、协议、流程与 25 张交互图 |
 | [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/) | 文档站：块的结构，与 YOLO-Master、论文逐项对照 |

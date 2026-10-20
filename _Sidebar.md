@@ -12,6 +12,7 @@
 - [YOLO 集成](https://lfan-ke.github.io/ES-MoE/tutorial/)
 - [TensorFlow 集成](https://lfan-ke.github.io/ES-MoE/tensorflow/)
 - [Jax 集成](https://lfan-ke.github.io/ES-MoE/jax/)
+- [Flax 集成](https://lfan-ke.github.io/ES-MoE/flax/)
 - [Keras3 集成](https://lfan-ke.github.io/ES-MoE/keras/)
 - [实验](https://lfan-ke.github.io/ES-MoE/experiments/)
 - [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/)

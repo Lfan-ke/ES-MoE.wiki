@@ -34,53 +34,22 @@ model.train(data="coco8.yaml", epochs=3, imgsz=320)
 
 | 页 | 内容 |
 |:--:|:--:|
-| [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
-| [[数据留存]] | 配对表、面积分档与路由记录 |
-| [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |
 | [Torch 集成](https://lfan-ke.github.io/ES-MoE/torch/) | 文档站：两个旋钮、辅助损失、往现成模型里插块 |
 | [TensorFlow 集成](https://lfan-ke.github.io/ES-MoE/tensorflow/) | 文档站：tf.Module 上的原生实现 |
 | [Jax 集成](https://lfan-ke.github.io/ES-MoE/jax/) | 文档站：init 与 apply 的纯函数实现 |
 | [Flax 集成](https://lfan-ke.github.io/ES-MoE/flax/) | 文档站：nnx.Module，配 nnx.jit 与 nnx.grad |
 | [Keras3 集成](https://lfan-ke.github.io/ES-MoE/keras/) | 文档站：跨 tensorflow / jax / torch 的一份实现 |
 | [试玩](https://lfan-ke.github.io/ES-MoE/demo/) | 文档站：上传图片，在浏览器里跑模型并看逐块的专家选择 |
-| [实验](https://lfan-ke.github.io/ES-MoE/experiments/) | 文档站：数据集、协议、流程与 25 张交互图 |
-| [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/) | 文档站：块的结构，与 YOLO-Master、论文逐项对照 |
+| [实验](https://lfan-ke.github.io/ES-MoE/experiments/) | 文档站：默认配置怎么选出来的，每个结论配一张图 |
+| [设计](https://lfan-ke.github.io/ES-MoE/design/) | 文档站：块内部怎么算，包分几层，加一个后端要写什么 |
+| [API](https://lfan-ke.github.io/ES-MoE/API/) | 文档站：全部参数与入口 |
 
-## 数据与协议
+## 证据
 
-数据集为 VisDrone2019-DET：训练集 6,471 张、34.3 万个标注框，验证集 548 张；缩放到 800 像素后，框边长中位数约 14 像素。协议为 imgsz 800、120 epoch、batch 32、从零训练；31 格中 29 格有三个及以上 seed，同一 seed 的各臂在同一张卡上训练。满协议运行共 142 次、600 卡时。
+默认配置、逐 seed 的配对差与判读线都在文档站的[实验](https://lfan-ke.github.io/ES-MoE/experiments/)一页，图与数字一一对应。本维基只留三份归档：
 
-数据集与运行分布见[实验 · 图 1–5](https://lfan-ke.github.io/ES-MoE/experiments/#fig-1)，一次实验经过的脚本见[图 6](https://lfan-ke.github.io/ES-MoE/experiments/#fig-6)。
-
-## 主要结论
-
-![同 seed 配对的 mAP50 差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/effect-zh.svg)
-
-两臂都嫁接 ES-MoE，区别只在接线：**默认**接法沿用重编号，下游仍读块前的张量；**改接**把下游指向块的输出。
-
-- **默认接法的符号随主干末端的结构分组。** SPPF 系为正，末端换成注意力块后贴零，区域注意力（12n）与 E2E 头（26n）为负；按版本号排列并不单调。（[图 9](https://lfan-ke.github.io/ES-MoE/experiments/#fig-9)）
-- **结论只到方向，不到幅度。** 三个 seed 不支持显著性检验（3/3 为正时 p = 0.125）；同配置重复训练的差与效应同量级：曦云 C500 上混合精度五对平均 0.0045、最大 0.0130，全程 FP32 五对平均 0.0038、最大 0.0103。（[图 18](https://lfan-ke.github.io/ES-MoE/experiments/#fig-18)）
-
-![对照臂配对差值](https://raw.githubusercontent.com/Lfan-ke/ES-MoE/main/docs/assets/alignment-zh.svg)
-
-- **上游块内的两个默认设置在 v5n 上有效。** 输出归一化与训练期跑满专家均 3/3 为正；跑满专家在 v10n 上持平（+0.0001，1/3）。（[图 11](https://lfan-ke.github.io/ES-MoE/experiments/#fig-11)）
-- **本包默认配方下，四块布局为负，差在块数。** v10n 与 v5n 上均 0/3；在 v10n 上把每块平衡项的权重降到四分之一、使总量与单块相同，仍为 0/3。换用上游整套配方后，同样的四块在两个框架里都为正。（[图 11](https://lfan-ke.github.io/ES-MoE/experiments/#fig-11)、[图 13](https://lfan-ke.github.io/ES-MoE/experiments/#fig-13)）
-- **分派集中度不预测精度。** 81 个运行上 r = +0.044。（[图 19](https://lfan-ke.github.io/ES-MoE/experiments/#fig-19)）
-- **平衡项防止出现死专家。** 去掉平衡项，6 个检查点都有两个死专家；权重 0.01 的 Switch 项在 66 个检查点里没有死专家。论文与上游的目标读按 top-k 重归一后的门控，对 top-k 之外的专家没有梯度，6 个检查点里 5 个出现死专家（[图 20](https://lfan-ke.github.io/ES-MoE/experiments/#fig-20)）；其中读门控的 GShard 压力与 Switch 同量级，死专家不是压力不够（[图 21](https://lfan-ke.github.io/ES-MoE/experiments/#fig-21)）。
-
-逐格判定见[判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)，逐 seed 的交互图见[效果图](https://lfan-ke.github.io/ES-MoE/charts/)。
-
-## 与 YOLO-Master 同配置对照
-
-同一个模型、同一份协议，分别在上游分支与官方 Ultralytics 加本包上训练；三个 seed，每个 seed 的四臂同卡，共两轮。A、A0 是上游分支上的加块与去块，B、C 是官方 Ultralytics 上的本包加块与去块。
-
-| 差（mAP50） | 第七轮（默认精度） | 第八轮（FP32） |
-|:--:|:--:|:--:|
-| A − A0 | +0.0122（3/3） | +0.0104（3/3） |
-| B − C | +0.0126（3/3） | +0.0095（3/3） |
-| (A − A0) − (B − C) | −0.0004（2/3） | +0.0009（2/3） |
-| A − B | −0.0069（0/3） | +0.0046（2/3） |
-
-两轮里，两侧加块按判读线都有效，块在两个框架里的作用都等效，两个实现整体相比（A − B）都无法判定。第七轮的 A − B 混有一项精度差：上游训练器在第 1 个 epoch 就关闭混合精度；第八轮四臂全程 FP32，排除了这项差异。第八轮 B − C 的 95% 区间跨零，按噪声底三档记为无法判定。
-
-逐 seed 的数据见 [[同配置对照]]，图见[实验 · 图 12–17](https://lfan-ke.github.io/ES-MoE/experiments/#fig-12)。
+| 页 | 内容 |
+|:--:|:--:|
+| [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
+| [[数据留存]] | 配对表、面积分档与路由记录 |
+| [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |

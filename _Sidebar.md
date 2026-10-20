@@ -15,6 +15,6 @@
 - [Flax 集成](https://lfan-ke.github.io/ES-MoE/flax/)
 - [Keras3 集成](https://lfan-ke.github.io/ES-MoE/keras/)
 - [实验](https://lfan-ke.github.io/ES-MoE/experiments/)
-- [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/)
+- [设计](https://lfan-ke.github.io/ES-MoE/design/)
 - [判读线](https://lfan-ke.github.io/ES-MoE/JUDGMENT/)
 - [发布说明](https://lfan-ke.github.io/ES-MoE/RELEASE/)

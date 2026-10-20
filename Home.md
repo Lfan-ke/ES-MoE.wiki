@@ -1,17 +1,20 @@
 <p align="center">
   <a href="https://pypi.org/project/esmoe/"><img alt="Python" src="https://img.shields.io/badge/3.12+-3776AB?logo=python&logoColor=white"></a>
-  <a href="https://pypi.org/project/esmoe/"><img alt="PyPI" src="https://img.shields.io/pypi/v/esmoe?logo=pypi&logoColor=3776AB&label=&color=FFD43B"></a>
+  <a href="https://pypi.org/project/esmoe/"><img alt="PyPI" src="https://img.shields.io/pypi/v/esmoe?logo=pypi&logoColor=white&label=&color=3775A9"></a>
   <a href="https://lfan-ke.github.io/ES-MoE/"><img alt="Docs" src="https://img.shields.io/badge/Docs-006DE0?logo=materialformkdocs&logoColor=white"></a>
-  <a href="https://colab.research.google.com/github/Lfan-ke/ES-MoE/blob/main/notebooks/quickstart.ipynb"><img alt="Colab" src="https://img.shields.io/badge/Colab-F9AB00?logo=googlecolab&logoColor=white"></a>
-  <a href="https://deepwiki.com/Lfan-ke/ES-MoE"><img alt="DeepWiki" src="https://img.shields.io/badge/DeepWiki-131A2B?logo=bookstack&logoColor=white"></a>
-  <a href="https://github.com/Lfan-ke/ES-MoE/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/AGPL--3.0-A42E2B?logo=gnu&logoColor=white"></a>
+  <a href="https://colab.research.google.com/github/Lfan-ke/ES-MoE/blob/main/notebooks/quickstart.ipynb"><img alt="Colab" src="https://img.shields.io/badge/Colab-4285F4?logo=googlecolab&logoColor=white"></a>
+  <a href="https://deepwiki.com/Lfan-ke/ES-MoE"><img alt="DeepWiki" src="https://img.shields.io/badge/DeepWiki-0F1B33?logo=bookstack&logoColor=white"></a>
+  <a href="https://github.com/Lfan-ke/ES-MoE/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/AGPL--3.0-0F1B33?logo=gnu&logoColor=white"></a>
 </p>
 
-一个专家稀疏 MoE 块。拼进任意 torch 模型，一个调用接进 Ultralytics YOLO，另有一份 Keras 3 实现跑在 tensorflow、jax、torch 上。路由器的平衡项计入训练损失、参与反向传播；不修改 Ultralytics，也不依赖分支。
+一个专家稀疏 MoE 块。torch、TensorFlow、Jax 各有原生实现，Keras 3 另有一份跨后端的实现，Ultralytics YOLO 一个调用接进去。路由器的平衡项计入训练损失、参与反向传播；不修改 Ultralytics，也不依赖分支。
 
 ```bash
-uv add esmoe            # 块本身，只依赖 torch
-uv add esmoe[yolo]      # 再加 Ultralytics 集成
+uv add esmoe              # 块本身，只依赖 torch
+uv add esmoe[tensorflow]  # TensorFlow 原生后端
+uv add esmoe[jax]         # Jax 原生后端
+uv add esmoe[keras]       # Keras 3 后端
+uv add esmoe[yolo]        # Ultralytics 集成
 ```
 
 ```python
@@ -33,8 +36,10 @@ model.train(data="coco8.yaml", epochs=3, imgsz=320)
 | [[复现手册]] | 重跑协议矩阵，或从公开权重免训练复算 |
 | [[数据留存]] | 配对表、面积分档与路由记录 |
 | [[同配置对照]] | 与 YOLO-Master 在同一协议下的四臂对照 |
-| [在 torch 模型里](https://lfan-ke.github.io/ES-MoE/torch/) | 文档站：三个旋钮、辅助损失、往现成模型里插块 |
-| [在 Keras 里](https://lfan-ke.github.io/ES-MoE/keras/) | 文档站：一份实现跑在 tensorflow、jax、torch 上 |
+| [Torch 集成](https://lfan-ke.github.io/ES-MoE/torch/) | 文档站：两个旋钮、辅助损失、往现成模型里插块 |
+| [TensorFlow 集成](https://lfan-ke.github.io/ES-MoE/tensorflow/) | 文档站：tf.Module 上的原生实现 |
+| [Jax 集成](https://lfan-ke.github.io/ES-MoE/jax/) | 文档站：init 与 apply 的纯函数实现 |
+| [Keras3 集成](https://lfan-ke.github.io/ES-MoE/keras/) | 文档站：跨 tensorflow / jax / torch 的一份实现 |
 | [试玩](https://lfan-ke.github.io/ES-MoE/demo/) | 文档站：上传图片，在浏览器里跑模型并看逐块的专家选择 |
 | [实验](https://lfan-ke.github.io/ES-MoE/experiments/) | 文档站：数据集、协议、流程与 25 张交互图 |
 | [ES-MoE 与 YOLO](https://lfan-ke.github.io/ES-MoE/design/) | 文档站：块的结构，与 YOLO-Master、论文逐项对照 |
